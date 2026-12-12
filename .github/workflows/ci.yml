@@ -1,0 +1,35 @@
+name: CI Semana 14 - API Estudiantes
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  pruebas:
+    name: Ejecutar pruebas con pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas automatizadas
+        run: pytest -v
+
+  construir-docker:
+    name: Construir imagen Docker
+    runs-on: ubuntu-latest
+    needs: pruebas
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker (solo si pasan las pruebas)
+        run: docker build -t api-estudiantes:ci .
