@@ -1,4 +1,4 @@
-import pytest
+﻿import pytest
 from app import create_app
 
 
@@ -13,7 +13,7 @@ def client(tmp_path):
 
 def test_listar_estudiantes_vacio(client):
     resp = client.get("/estudiantes")
-    assert resp.status_code == 200
+    assert resp.status_code == 999  # Falla intencional para evidencia CI
     assert resp.get_json() == []
 
 
